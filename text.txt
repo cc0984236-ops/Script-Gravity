@@ -1,0 +1,122 @@
+--// KEY
+local CorrectKey = "RkenTheBest"
+
+--// CLEANER
+local function Clean(s)
+    return string.upper((s:gsub("%s+", "")))
+end
+
+--// UI SETUP
+local p = game.Players.LocalPlayer
+local g = Instance.new("ScreenGui", p:WaitForChild("PlayerGui"))
+g.ResetOnSpawn = false
+
+-- Hiệu ứng mở mượt
+g.Enabled = false
+task.wait(0.15)
+g.Enabled = true
+
+local blur = Instance.new("BlurEffect", game.Lighting)
+blur.Size = 0
+game:GetService("TweenService"):Create(blur, TweenInfo.new(0.35), {Size = 10}):Play()
+
+-- FRAME CHÍNH
+local frame = Instance.new("Frame", g)
+frame.Size = UDim2.new(0, 0, 0, 0)
+frame.Position = UDim2.new(0.5, 0, 0.5, 0)
+frame.AnchorPoint = Vector2.new(0.5, 0.5)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+frame.BorderSizePixel = 0
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
+
+game:GetService("TweenService"):Create(frame, TweenInfo.new(.4, Enum.EasingStyle.Back), {
+    Size = UDim2.new(0, 330, 0, 210)
+}):Play()
+
+-- Tiêu đề
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.Text = "🔑 KEY SYSTEM | Rken Hub"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+
+-- Ô nhập key
+local box = Instance.new("TextBox", frame)
+box.Size = UDim2.new(1, -40, 0, 40)
+box.Position = UDim2.new(0, 20, 0, 60)
+box.PlaceholderText = "Enter Key..."
+box.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+box.TextColor3 = Color3.new(1, 1, 1)
+box.ClearTextOnFocus = false
+box.Font = Enum.Font.Gotham
+box.TextSize = 16
+Instance.new("UICorner", box).CornerRadius = UDim.new(0, 8)
+
+-- Nút Unlock
+local submit = Instance.new("TextButton", frame)
+submit.Size = UDim2.new(1, -40, 0, 38)
+submit.Position = UDim2.new(0, 20, 0, 110)
+submit.Text = "UNLOCK"
+submit.BackgroundColor3 = Color3.fromRGB(40, 120, 255)
+submit.TextColor3 = Color3.new(1, 1, 1)
+submit.Font = Enum.Font.GothamBold
+submit.TextSize = 17
+Instance.new("UICorner", submit).CornerRadius = UDim.new(0, 8)
+
+-- Nút Get Key
+local getkey = Instance.new("TextButton", frame)
+getkey.Size = UDim2.new(.45, -20, 0, 32)
+getkey.Position = UDim2.new(0, 20, 0, 160)
+getkey.Text = "Get Key"
+getkey.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+getkey.TextColor3 = Color3.new(1, 1, 1)
+getkey.Font = Enum.Font.Gotham
+getkey.TextSize = 15
+Instance.new("UICorner", getkey).CornerRadius = UDim.new(0, 8)
+
+-- Nút Join Discord
+local disc = Instance.new("TextButton", frame)
+disc.Size = UDim2.new(.45, -20, 0, 32)
+disc.Position = UDim2.new(.55, 0, 0, 160)
+disc.Text = "Join Discord"
+disc.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+disc.TextColor3 = Color3.new(1, 1, 1)
+disc.Font = Enum.Font.Gotham
+disc.TextSize = 15
+Instance.new("UICorner", disc).CornerRadius = UDim.new(0, 8)
+
+-- GET KEY LINK (ĐÃ THAY ĐÚNG)
+getkey.MouseButton1Click:Connect(function()
+    setclipboard("https://link4m.com/r8txdKap")
+end)
+
+-- DISCORD LINK
+disc.MouseButton1Click:Connect(function()
+    setclipboard("https://discord.gg/YqcWXKqwR")
+end)
+
+-- CHECK KEY
+submit.MouseButton1Click:Connect(function()
+    if Clean(box.Text) == Clean(CorrectKey) then
+
+        -- Animation đóng menu
+        game:GetService("TweenService"):Create(frame, TweenInfo.new(.3), {
+            Size = UDim2.new(0, 0, 0, 0)
+        }):Play()
+
+        game:GetService("TweenService"):Create(blur, TweenInfo.new(.3), {Size = 0}):Play()
+
+        task.wait(.32)
+        g:Destroy()
+        blur:Destroy()
+
+        -- Load HUB
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Dev-GravityHub/BloxFruit/refs/heads/main/Main.lua"))()
+
+    else
+        box.Text = ""
+        box.PlaceholderText = "❌ WRONG KEY!"
+    end
+end)
